@@ -1,5 +1,7 @@
 # ragkit — RAG pipeline + automated evaluation harness
 
+[![tests-and-rag-eval](https://github.com/cipher-prelude/ragkit/actions/workflows/eval.yml/badge.svg)](https://github.com/cipher-prelude/ragkit/actions/workflows/eval.yml)
+
 A small, **honest** retrieval-augmented-generation system with the piece most demos
 skip: an **automated evaluation harness** with a **golden dataset**, **retrieval and
 answer metrics**, **LLM-as-a-judge**, and a **regression gate** that fails CI when
