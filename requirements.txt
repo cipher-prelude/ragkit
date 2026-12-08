@@ -1,0 +1,5 @@
+numpy>=1.23
+# Optional extras (install as needed):
+#   pip install sentence-transformers   # real neural embeddings (RAG_EMBED_BACKEND=sbert)
+#   pip install anthropic               # real LLM + LLM-as-judge (set ANTHROPIC_API_KEY)
+pytest>=7
