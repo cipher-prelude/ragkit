@@ -19,6 +19,15 @@ jobs:
         run: PYTHONPATH=src python -m pytest -q
       - name: RAG eval regression gate (offline, deterministic)
         run: PYTHONPATH=src python -m ragkit.cli eval --corpus data/corpus --golden data/golden.jsonl --out .reports
+      - name: RAG eval regression gate, hybrid vector + knowledge-graph retriever
+        run: PYTHONPATH=src python -m ragkit.cli eval --corpus data/corpus --golden data/golden.jsonl --retriever hybrid --out .reports/hybrid
+      - name: Multi-hop retrieval gate, knowledge-graph retriever on mixed-format corpus
+        # Retrieval gates only on this set: the offline extractive stub cannot
+        # compose an answer across several documents, so answer relevance is
+        # reported here but gated on the main golden set above.
+        env:
+          RAG_GATE_RELEVANCE: "0"
+        run: PYTHONPATH=src python -m ragkit.cli eval --corpus data/corpus_kg --golden data/golden_kg.jsonl --retriever graph --out .reports/kg
       - name: Upload eval report
         if: always()
         uses: actions/upload-artifact@v4

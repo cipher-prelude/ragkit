@@ -1,0 +1,11 @@
+# Synthetic creator / campaign corpus (data/corpus_kg). Mixes direct lookups,
+# fields extracted by document processing (HTML contracts, JSON posts), and
+# multi-hop questions that need the knowledge graph to connect documents.
+{"id": "k1", "question": "Which creator fits the Glow Lab skincare campaign?", "expected_answer": "Mira Solano makes skincare tutorials for a Gen Z audience, which matches the Glow Lab brief.", "relevant_doc_ids": ["creator_mira_solano", "posts", "campaign_glow_lab", "contract_mira_solano"], "must_include": ["skincare"]}
+{"id": "k2", "question": "What is the hook retention of Mira Solano posts?", "expected_answer": "Mira Solano's skincare tutorial has 71 percent hook retention.", "relevant_doc_ids": ["posts"], "must_include": ["71 percent"]}
+{"id": "k3", "question": "What fee does the Mira Solano agreement pay per video?", "expected_answer": "The agreement pays 4,500 USD per video.", "relevant_doc_ids": ["contract_mira_solano"], "must_include": ["4,500"]}
+{"id": "k4", "question": "How long are usage rights in the Glow Lab creator agreement?", "expected_answer": "12 months paid usage on brand channels.", "relevant_doc_ids": ["contract_mira_solano"], "must_include": ["12 months"]}
+{"id": "k5", "question": "Which creator should the Trailpack backpack campaign use?", "expected_answer": "Dev Okafor covers budget travel in vlog style, which matches Trailpack.", "relevant_doc_ids": ["creator_dev_okafor", "posts", "campaign_trailpack", "contract_dev_okafor"], "must_include": ["budget travel"]}
+{"id": "k6", "question": "What are the payment terms for Dev Okafor?", "expected_answer": "Net 45 days.", "relevant_doc_ids": ["contract_dev_okafor"], "must_include": ["net 45"]}
+{"id": "k7", "question": "What format does the Glow Lab campaign need?", "expected_answer": "A tutorial format with a strong hook in the first three seconds.", "relevant_doc_ids": ["campaign_glow_lab"], "must_include": ["tutorial"]}
+{"id": "k8", "question": "Which creator has the highest engagement rate for tutorial videos?", "expected_answer": "Mira Solano's tutorial has a 9.4 percent engagement rate.", "relevant_doc_ids": ["posts", "creator_mira_solano"], "must_include": ["9.4 percent"]}

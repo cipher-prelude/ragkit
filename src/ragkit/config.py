@@ -25,6 +25,10 @@ class Config:
     chunk_size: int = _get_int("RAG_CHUNK_SIZE", 90)      # words per chunk
     chunk_overlap: int = _get_int("RAG_CHUNK_OVERLAP", 20)
     top_k: int = _get_int("RAG_TOP_K", 3)
+    # "vector" (cosine only), "graph" (knowledge-graph only) or "hybrid" (RRF of both)
+    retriever: str = os.environ.get("RAG_RETRIEVER", "vector")
+    kg_neighbors: int = _get_int("RAG_KG_NEIGHBORS", 8)
+    kg_hop_decay: float = _get_float("RAG_KG_HOP_DECAY", 0.5)
 
     # LLM provider: "auto" uses Anthropic if ANTHROPIC_API_KEY is set, else stub.
     llm_provider: str = os.environ.get("RAG_LLM_PROVIDER", "auto")
