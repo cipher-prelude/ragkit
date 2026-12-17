@@ -1,0 +1,16 @@
+{
+  "posts": [
+    {"creator": "Mira Solano", "topic": "skincare", "format": "tutorial",
+     "hook": "before and after reveal in the first three seconds",
+     "hook_retention": "71 percent", "engagement_rate": "9.4 percent"},
+    {"creator": "Dev Okafor", "topic": "budget travel", "format": "vlog",
+     "hook": "price overlay on the opening shot",
+     "hook_retention": "48 percent", "engagement_rate": "5.1 percent"},
+    {"creator": "Lena Park", "topic": "home fitness", "format": "comparison review",
+     "hook": "side by side product test",
+     "hook_retention": "39 percent", "engagement_rate": "4.2 percent"},
+    {"creator": "Tomas Reyes", "topic": "office comedy", "format": "sketch",
+     "hook": "cold open punchline",
+     "hook_retention": "66 percent", "engagement_rate": "7.8 percent"}
+  ]
+}

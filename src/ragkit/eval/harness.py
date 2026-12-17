@@ -34,6 +34,7 @@ class EvalReport:
     passed: bool
     judge: str
     n_items: int
+    retriever: str = "vector"
     items: list[ItemResult] = field(default_factory=list)
 
 
@@ -79,7 +80,7 @@ def run_eval(corpus_dir: str, golden_path: str, cfg: Config | None = None) -> Ev
     passed = all(aggregate.get(k, 1.0) >= g for k, g in cfg.gates.items())
     return EvalReport(
         aggregate=aggregate, gates=cfg.gates, passed=passed,
-        judge=judge_name, n_items=len(results), items=results,
+        judge=judge_name, n_items=len(results), items=results, retriever=cfg.retriever,
     )
 
 
@@ -104,7 +105,7 @@ def _report_to_md(r: EvalReport) -> str:
     lines = [
         f"# RAG Evaluation Report — {status}",
         "",
-        f"- Items: **{r.n_items}**  |  Judge: **{r.judge}**",
+        f"- Items: **{r.n_items}**  |  Judge: **{r.judge}**  |  Retriever: **{r.retriever}**",
         "",
         "## Aggregate scores vs. regression gates",
         "",
